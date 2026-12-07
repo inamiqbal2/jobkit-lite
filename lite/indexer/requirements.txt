@@ -1,0 +1,4 @@
+# jobkit lite - daily index job (Python 3.11+). The page itself needs none of this.
+numpy>=1.26
+onnxruntime>=1.17      # runs the small embedding model on CPU
+tokenizers>=0.15       # the model's own tokenizer

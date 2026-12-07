@@ -1,0 +1,6 @@
+# built index, model cache and Python environment never go in the repository
+lite/out/
+lite/.model_cache/
+lite/.venv/
+__pycache__/
+.DS_Store

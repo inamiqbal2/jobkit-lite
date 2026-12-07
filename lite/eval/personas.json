@@ -1,0 +1,16 @@
+{
+ "_note": "The three FABRICATED example users of full jobkit (system/examples/). Answers and skill tags below are what each would enter in the page's setup, taken from their example settings.yaml and skills-inventory.md. No real person.",
+ "taylor": {"resume": "Resume_Taylor_Example.docx", "who": "system/examples/taylor_example",
+  "answers": {"anywhere": true, "places": "", "remoteOk": true, "years": "4", "maxYears": "6", "degree": "2", "skipDegree": true, "skipTypes": ["intern"]},
+  "skills": {"hands": ["power systems", "load flow", "pss/e", "python", "sql", "interconnection", "overcurrent", "distribution", "protection", "cyme", "opendss", "hosting capacity", "short circuit"],
+             "used": ["matlab", "pscad", "git", "regression", "scikit-learn"],
+             "never": ["pytorch", "tensorflow", "kubernetes", "etap", "powerfactory", "firmware", "power electronics", "oscilloscopes"]}},
+ "jordan": {"resume": "Resume_Jordan_Example.docx", "who": "system/examples/jordan_example",
+  "answers": {"anywhere": false, "places": "Denver, Aurora, Lakewood, Littleton, Englewood, Westminster, Thornton, Broomfield, Boulder, Colorado, CO", "remoteOk": false, "years": "6", "maxYears": "8", "degree": "1", "skipDegree": true, "skipTypes": ["intern"]},
+  "skills": {"hands": ["critical care", "icu", "crrt", "epic", "telemetry", "sepsis", "ventilator", "registered nurse", "rn", "precepting", "acls", "bls", "ccrn"],
+             "used": ["charge nurse", "rapid response", "ecmo"], "never": ["nurse practitioner", "picc", "intubation"]}},
+ "marina": {"resume": "CV_Marina_Example.docx", "who": "system/examples/marina_example",
+  "answers": {"anywhere": true, "places": "", "remoteOk": true, "years": "4", "maxYears": "6", "degree": "2", "skipDegree": true, "skipTypes": ["postdoc"]},
+  "skills": {"hands": ["coral", "scientific diving", "photogrammetry", "water quality", "qgis", "r", "tidyverse", "benthic", "field work", "ecology", "gis"],
+             "used": ["pcr", "dna extraction", "imagej", "arcgis", "teaching"], "never": ["python", "flow cytometry", "rov"]}}
+}

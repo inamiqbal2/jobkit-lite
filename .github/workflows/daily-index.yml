@@ -1,0 +1,52 @@
+# jobkit lite - daily index job for GitHub Actions.
+# It runs only when it sits in .github/workflows/ of a public GitHub repository whose Pages setting is
+# "GitHub Actions". In the jobkit repository it sits in lite/ci/ and does nothing there.
+# The lite page has a repository of its own (decided 2026-12-07): this job publishes the WHOLE Pages site of the
+# repository it runs in, and the jobkit repository's Pages site is the jobkit download page.
+# lite/make_repo.py puts the lite repository together and copies this file into place.
+# Putting that repository on GitHub is a publishing step that needs the owner's explicit yes.
+# First started on GitHub on 2026-12-07.
+#  - GitHub runs a schedule only from the repository's default branch.
+#  - GitHub switches a schedule off after 60 days without activity in a public repository.
+name: jobkit lite daily index
+on:
+  schedule:
+    - cron: "17 9 * * *"        # once a day, 09:17 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: lite-index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r lite/indexer/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: lite/.model_cache
+          key: lite-model-bge-small-en-v1.5-q8
+      # yesterday's index comes back from the cache, so only new or changed postings are embedded
+      - uses: actions/cache@v4
+        with:
+          path: lite/out/index
+          key: lite-index-${{ github.run_id }}
+          restore-keys: lite-index-
+      - run: python lite/tests/test_indexer.py
+      - run: node --test lite/tests/test_core.mjs lite/tests/test_docx.mjs
+      - run: python lite/indexer/build_index.py --out lite/out/index
+      - run: mkdir -p _site/index && cp lite/site/* _site/ && cp lite/out/index/manifest.json lite/out/index/postings.json lite/out/index/vectors.bin lite/out/index/vocab.json lite/out/index/words.bin _site/index/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
