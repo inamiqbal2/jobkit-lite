@@ -21,11 +21,13 @@ concurrency:
   group: lite-index
   cancel-in-progress: false
 jobs:
-  index:
+  # Two jobs, as in GitHub's own Pages template. Build and deploy were one job until 2026-12-09; on 2026-12-08
+  # the deploy step ran 30 ms after the upload, GitHub reported "Found 0 artifact(s)", and the failed job also
+  # skipped saving the new index to the cache. Now a deploy failure cannot lose the build, and the deploy
+  # job starts after the upload is fully registered.
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    environment:
-      name: github-pages
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,4 +51,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - uses: actions/deploy-pages@v4
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
